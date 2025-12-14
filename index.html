@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Knowledge | Elite Study App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <header class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-feather-pointed"></i>
+                <h1>The Generals</h1>
+            </div>
+            
+            <div class="progress-widget">
+                <h3>Knowledge Mastery</h3>
+                <div class="progress-track">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <div class="stats">
+                    <span id="mastered-count">0</span> / <span id="total-count">10</span> Mastered
+                </div>
+            </div>
+
+            <nav class="filters">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fa-solid fa-layer-group"></i> All Cards
+                </button>
+                <button class="filter-btn" data-filter="learning">
+                    <i class="fa-solid fa-brain"></i> Learning
+                </button>
+                <button class="filter-btn" data-filter="mastered">
+                    <i class="fa-solid fa-certificate"></i> Mastered
+                </button>
+            </nav>
+
+            <button id="create-btn" class="create-btn">
+                <i class="fa-solid fa-plus"></i> Compose New
+            </button>
+        </header>
+
+        <main class="main-content">
+            <div class="header-mobile">
+                <h2>Study Session</h2>
+            </div>
+
+            <div id="flashcard-grid" class="flashcard-grid">
+                </div>
+
+            <div id="empty-state" class="empty-state" style="display: none;">
+                <i class="fa-regular fa-folder-open"></i>
+                <p>No cards found in this category.</p>
+            </div>
+        </main>
+    </div>
+
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-box">
+            <span class="close-modal">&times;</span>
+            <h2>Compose New Card</h2>
+            <form id="card-form">
+                <div class="form-group">
+                    <label>Inquiry (Front)</label>
+                    <textarea id="input-front" placeholder="e.g., What is the capital of..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Knowledge (Back)</label>
+                    <textarea id="input-back" placeholder="e.g., The answer is..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Visual Keyword (One word for Image)</label>
+                    <input type="text" id="input-keyword" placeholder="e.g., Paris, Science, Book">
+                </div>
+                <button type="submit" class="submit-btn">Submit Card</button>
+            </form>
+        </div>
+    </div>
+    
+    <audio id="sfx-flip" src="https://assets.mixkit.co/sfx/preview/mixkit-page-turn-single-1104.mp3"></audio>
+    <audio id="sfx-success" src="https://assets.mixkit.co/sfx/preview/mixkit-software-interface-start-2574.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

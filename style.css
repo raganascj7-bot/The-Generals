@@ -1,0 +1,407 @@
+/*  Old Money colors */
+
+:root {
+    --bg-cream: #F5F5DC;
+    --bg-paper: #FFFDF5;
+    --text-primary: #1A2621; /* Dark Charcoal/Green */
+    --primary-green: #2F4F4F; /* Dark Slate Gray / Hunter Green */
+    --accent-gold: #C5A059; /* Muted Gold */
+    --accent-gold-hover: #D4AF37;
+    --border-color: #E0E0D0;
+    --shadow-soft: 0 4px 20px rgba(47, 79, 79, 0.08);
+    --shadow-hover: 0 10px 25px rgba(47, 79, 79, 0.15);
+}
+
+/*  spacing bi sa boxes*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/*color gihapon and mga fonts*/
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden; /* Prevent body scroll, let specific areas scroll */
+}
+
+/* Layout sa mga*/
+.app-wrapper {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 280px;
+    background-color: var(--primary-green);
+    color: var(--bg-paper);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.brand i {
+    font-size: 1.5rem;
+    color: var(--accent-gold);
+}
+
+.brand h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;    
+    letter-spacing: 0.5px;
+}
+
+/* Progress Widget */
+.progress-widget {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid rgba(197, 160, 89, 0.3);
+}
+
+.progress-widget h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: var(--accent-gold);
+}
+
+.progress-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 3px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background-color: var(--accent-gold);
+    transition: width 0.5s ease;
+}
+
+.stats {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Navigation Filters */
+.filters {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.filter-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.7);
+    padding: 12px 15px;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-btn:hover {
+    background: rgba(255,255,255,0.05);
+    color: var(--bg-paper);
+}
+
+.filter-btn.active {
+    background: var(--bg-paper);
+    color: var(--primary-green);
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.create-btn {
+    margin-top: auto;
+    background-color: var(--accent-gold);
+    color: var(--primary-green);
+    border: none;
+    padding: 15px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Playfair Display', serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.create-btn:hover {
+    background-color: var(--accent-gold-hover);
+    transform: translateY(-2px);
+}
+
+/* Main Content Styling */
+.main-content {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232f4f4f' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.header-mobile h2 {
+    display: none;
+}
+
+.flashcard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    padding-bottom: 50px;
+}
+
+/* Flashcard 3D CSS */
+.card-container {
+    background-color: transparent;
+    width: 100%;
+    height: 400px;
+    perspective: 1000px; /* Essential for 3D flip */
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy flip */
+    transform-style: preserve-3d;
+    box-shadow: var(--shadow-soft);
+    border-radius: 12px;
+}
+
+.card-container.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* Hides the back when facing away */
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    overflow: hidden;
+    background-color: var(--bg-paper);
+    border: 1px solid var(--border-color);
+}
+
+/* Front Design */
+.card-front::after {
+    content: '';
+    position: absolute;
+    top: 10px; left: 10px; right: 10px; bottom: 10px;
+    border: 2px solid rgba(47, 79, 79, 0.1);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.card-front h3 {
+    font-family: 'Lato', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: var(--accent-gold);
+    margin-bottom: 20px;
+}
+
+.card-front p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    line-height: 1.4;
+    color: var(--text-primary);
+}
+
+/* Back Design */
+.card-back {
+    transform: rotateY(180deg);
+    background-color: var(--primary-green);
+    color: var(--bg-paper);
+    background-size: cover;
+    background-position: center;
+}
+
+.card-back-overlay {
+    background: rgba(26, 38, 33, 0.85); /* Dark overlay to make text readable */
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.card-back p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.master-check-btn {
+    background: transparent;
+    border: 2px solid var(--accent-gold);
+    color: var(--accent-gold);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+    margin-top: 15px;
+    z-index: 5; /* Ensure clickable */
+}
+
+.master-check-btn:hover {
+    background: var(--accent-gold);
+    color: var(--primary-green);
+}
+
+.master-check-btn.is-mastered {
+    background: var(--accent-gold);
+    color: var(--primary-green);
+}
+/* NOTE: The 'content: "Mastered";' property in your original CSS 
+   was on the class, but is a feature typically only used with ::before/::after.
+   The JS now handles the text/icon change, so this line is removed/ignored here.
+*/
+
+/* Modal Styling */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(26, 38, 33, 0.8);
+    z-index: 100;
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-box {
+    background: var(--bg-paper);
+    padding: 40px;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 12px;
+    border: 1px solid var(--accent-gold);
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--primary-green);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-family: 'Lato', sans-serif;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--primary-green);
+}
+
+.form-group textarea, .form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-family: 'Lato', sans-serif;
+    background: var(--bg-cream);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .app-wrapper {
+        flex-direction: column;
+        overflow-y: auto;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 15px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .progress-widget { display: none; } /* Hide stats on mobile for space */
+    .filters {
+        flex-direction: row;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+    .create-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        z-index: 90;
+        font-size: 0; /* Hide text */
+    }
+    .create-btn i { font-size: 1.5rem; }
+    
+    .main-content {
+        padding: 20px;
+        height: auto;
+    }
+    body { overflow: auto; }
+}
